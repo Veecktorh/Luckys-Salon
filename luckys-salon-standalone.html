@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky's Signature Gents Salon — JVC Dubai</title>
+  <meta name="description" content="Premium barbershop in Jumeirah Village Circle, Dubai. Expert barbers, luxury grooming, and a 5-star experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* =============================================
+   LUCKY'S SIGNATURE GENTS SALON — Embedded CSS
+   ============================================= */
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e2c47a;
+  --gold-dark: #9a7932;
+  --black: #0a0a0a;
+  --dark: #111111;
+  --dark2: #1a1a1a;
+  --white: #f5f0e8;
+  --off-white: #d4cfc6;
+  --grey: #888888;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-cond: 'Barlow Condensed', sans-serif;
+  --nav-h: 80px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 8rem 0; }
+.section__label {
+  font-family: var(--font-cond);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+}
+.section__title em { font-style: italic; color: var(--gold-light); }
+.section__header { margin-bottom: 4rem; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 2rem;
+  font-family: var(--font-cond);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn--gold { background: var(--gold); color: var(--black); }
+.btn--gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,.35); }
+.btn--ghost { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.3); }
+.btn--ghost:hover { border-color: var(--gold); color: var(--gold); }
+.btn--outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+.btn--outline:hover { background: var(--gold); color: var(--black); }
+.btn--nav { background: var(--gold); color: var(--black); padding: .6rem 1.4rem; font-size: .78rem; }
+.btn--lg { padding: 1.1rem 2.8rem; font-size: .95rem; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  transition: background .4s, backdrop-filter .4s;
+}
+.nav.scrolled {
+  background: rgba(10,10,10,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,.15);
+}
+.nav__logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+.nav__logo span { color: var(--gold); }
+.nav__links { display: flex; gap: 2.5rem; }
+.nav__links a {
+  font-family: var(--font-cond); font-size: .82rem; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--off-white);
+  transition: color .2s;
+}
+.nav__links a:hover { color: var(--gold); }
+.nav__burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav__burger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: all .3s; }
+
+/* MOBILE MENU */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+.mobile-menu ul { display: flex; flex-direction: column; gap: 1.5rem; text-align: center; }
+.mobile-menu a { font-family: var(--font-display); font-size: 2.5rem; font-weight: 300; color: var(--white); transition: color .2s; }
+.mobile-menu a:hover { color: var(--gold); }
+
+/* HERO */
+.hero { position: relative; height: 100svh; min-height: 650px; display: flex; align-items: center; overflow: hidden; }
+.hero__bg { position: absolute; inset: 0; }
+.hero__img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); animation: heroZoom 12s ease-out forwards; }
+@keyframes heroZoom { to { transform: scale(1); } }
+.hero__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, rgba(5,5,5,.88) 0%, rgba(5,5,5,.6) 55%, rgba(5,5,5,.25) 100%);
+}
+.hero__content { position: relative; z-index: 2; padding: 0 2.5rem; max-width: 760px; animation: fadeUp 1s .3s both; }
+.hero__eyebrow { font-family: var(--font-cond); font-size: .78rem; font-weight: 500; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+.hero__title { font-family: var(--font-display); font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 300; line-height: .95; margin-bottom: 1.5rem; }
+.hero__title em { font-style: italic; color: var(--gold-light); }
+.hero__sub { font-size: 1rem; color: var(--off-white); max-width: 480px; margin-bottom: 2.5rem; line-height: 1.6; }
+.hero__cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+.hero__stats { display: flex; align-items: center; gap: 2rem; border-top: 1px solid rgba(255,255,255,.1); padding-top: 2rem; }
+.stat { display: flex; flex-direction: column; }
+.stat__num { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--gold); line-height: 1; }
+.stat__label { font-family: var(--font-cond); font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--grey); margin-top: .25rem; }
+.stat__div { width: 1px; height: 40px; background: rgba(255,255,255,.15); }
+.hero__scroll { position: absolute; bottom: 2.5rem; right: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: .75rem; z-index: 2; }
+.hero__scroll span { font-family: var(--font-cond); font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; color: var(--grey); writing-mode: vertical-lr; }
+.hero__scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+/* TICKER */
+.ticker { background: var(--gold); overflow: hidden; padding: .85rem 0; }
+.ticker__track { display: flex; gap: 2.5rem; white-space: nowrap; animation: ticker 30s linear infinite; }
+.ticker__track span { font-family: var(--font-cond); font-size: .82rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--black); flex-shrink: 0; }
+.ticker__dot { color: rgba(0,0,0,.35) !important; }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ABOUT */
+.about { background: var(--dark); }
+.about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.about__images { position: relative; height: 600px; }
+.about__img { position: absolute; overflow: hidden; }
+.about__img--main { top:0; left:0; width:75%; height:75%; z-index:1; }
+.about__img--accent { bottom:0; right:0; width:55%; height:50%; z-index:2; border: 4px solid var(--dark); }
+.about__badge {
+  position: absolute; top: 50%; left: 60%;
+  transform: translate(-50%,-50%); z-index: 3;
+  background: var(--gold); color: var(--black);
+  width: 100px; height: 100px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 3px solid var(--dark);
+}
+.about__badge-num { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1; }
+.about__badge-text { font-family: var(--font-cond); font-size: .5rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.about__text p { color: var(--off-white); margin-bottom: 1.2rem; max-width: 520px; }
+.about__text .section__title { margin-bottom: 1.5rem; }
+.about__pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.pillar { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem; border: 1px solid rgba(201,168,76,.15); background: rgba(201,168,76,.03); transition: border-color .3s, background .3s; }
+.pillar:hover { border-color: rgba(201,168,76,.4); background: rgba(201,168,76,.07); }
+.pillar__icon { font-size: 1.4rem; flex-shrink: 0; }
+.pillar strong { display: block; font-family: var(--font-cond); font-size: .85rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--gold-light); margin-bottom: .2rem; }
+.pillar p { font-size: .82rem; color: var(--grey); margin: 0; }
+
+/* SERVICES */
+.services { background: var(--black); }
+.services__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border-top: 1px solid rgba(255,255,255,.08); border-left: 1px solid rgba(255,255,255,.08); }
+.service-card { position: relative; padding: 2.5rem; border-right: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); transition: background .3s; }
+.service-card:hover { background: rgba(201,168,76,.04); }
+.service-card:hover .sc-line { width: 60px; }
+.sc-num { font-family: var(--font-display); font-size: 3.5rem; font-weight: 300; color: rgba(201,168,76,.12); line-height: 1; margin-bottom: .5rem; }
+.sc-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.service-card h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; margin-bottom: .75rem; }
+.service-card p { font-size: .9rem; color: var(--grey); line-height: 1.6; }
+.sc-line { width: 30px; height: 1.5px; background: var(--gold); margin-top: 1.5rem; transition: width .4s; }
+
+/* GALLERY */
+.gallery { background: var(--dark); padding-bottom: 0; }
+.gallery .section__header { padding: 0 2rem; margin-bottom: 3rem; }
+.gallery__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; }
+.gallery__item { position: relative; overflow: hidden; height: 280px; cursor: pointer; }
+.gallery__item--tall { height: 564px; grid-row: span 2; }
+.gallery__item--wide { grid-column: span 2; }
+.gallery__item img { transition: transform .5s; }
+.gallery__item:hover img { transform: scale(1.05); }
+.gallery__caption { position: absolute; bottom:0; left:0; right:0; padding: 1rem 1.2rem; background: linear-gradient(transparent, rgba(0,0,0,.7)); font-family: var(--font-cond); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--off-white); opacity: 0; transition: opacity .3s; }
+.gallery__item:hover .gallery__caption { opacity: 1; }
+
+/* REVIEWS */
+.reviews { background: var(--black); }
+.reviews__rating { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+.stars { color: var(--gold); font-size: 1.2rem; letter-spacing: .1em; }
+.reviews__rating span { font-family: var(--font-cond); font-size: .82rem; letter-spacing: .1em; color: var(--grey); }
+.reviews__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+.review-card { padding: 2.5rem; border: 1px solid rgba(201,168,76,.15); background: rgba(255,255,255,.02); transition: border-color .3s, transform .3s; }
+.review-card:hover { border-color: var(--gold-dark); transform: translateY(-4px); }
+.rc-stars { color: var(--gold); font-size: .9rem; letter-spacing: .1em; margin-bottom: 1.2rem; }
+.review-card blockquote { font-family: var(--font-display); font-size: 1.05rem; font-style: italic; font-weight: 300; color: var(--off-white); line-height: 1.7; margin-bottom: 1.5rem; }
+.rc-author { display: flex; align-items: center; gap: 1rem; border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.2rem; }
+.rc-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--gold-dark); color: var(--black); display: flex; align-items: center; justify-content: center; font-family: var(--font-cond); font-size: .8rem; font-weight: 700; flex-shrink: 0; }
+.rc-author strong { display: block; font-family: var(--font-cond); font-size: .85rem; font-weight: 600; letter-spacing: .05em; color: var(--white); }
+.rc-author span { font-size: .78rem; color: var(--grey); }
+
+/* BOOK CTA */
+.book { position: relative; padding: 10rem 0; text-align: center; overflow: hidden; }
+.book__bg { position: absolute; inset: 0; }
+.book__bg img { filter: saturate(.4); }
+.book__overlay { position: absolute; inset: 0; background: rgba(5,5,5,.83); }
+.book__content { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+.book__content .section__title { margin-bottom: 1.2rem; }
+.book__content > p { color: var(--off-white); margin-bottom: 2.5rem; }
+.book__hours { margin-top: 2.5rem; border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.5rem; }
+.hours-item { display: flex; justify-content: center; gap: 2rem; font-family: var(--font-cond); font-size: .85rem; letter-spacing: .1em; color: var(--grey); }
+.hours-item span:first-child { color: var(--gold); }
+
+/* CONTACT */
+.contact { background: var(--dark2); }
+.contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.contact__details { margin: 2rem 0; display: flex; flex-direction: column; gap: 1.5rem; }
+.contact__item { display: flex; gap: 1.2rem; align-items: flex-start; }
+.contact__icon { font-size: 1.2rem; flex-shrink: 0; margin-top: .1rem; }
+.contact__item strong { display: block; font-family: var(--font-cond); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: .3rem; }
+.contact__item p { font-size: .9rem; color: var(--off-white); margin: 0; }
+.contact__map { height: 450px; border: 1px solid rgba(201,168,76,.2); overflow: hidden; filter: grayscale(.5) contrast(1.1); }
+
+/* FOOTER */
+.footer { background: var(--black); border-top: 1px solid rgba(201,168,76,.12); padding: 3rem 0; }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.footer__brand p { font-size: .82rem; color: var(--grey); line-height: 1.5; margin-top: .4rem; }
+.footer__links { display: flex; gap: 2rem; flex-wrap: wrap; }
+.footer__links a { font-family: var(--font-cond); font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); transition: color .2s; }
+.footer__links a:hover { color: var(--gold); }
+.footer__copy { text-align: right; font-size: .78rem; color: rgba(136,136,136,.6); line-height: 1.6; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .about__grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about__images { height: 420px; }
+  .services__grid { grid-template-columns: repeat(2,1fr); }
+  .reviews__grid { grid-template-columns: repeat(2,1fr); }
+  .contact__grid { grid-template-columns: 1fr; }
+  .contact__map { height: 340px; }
+}
+@media (max-width: 768px) {
+  .nav__links, .btn--nav { display: none; }
+  .nav__burger { display: flex; }
+  .section { padding: 5rem 0; }
+  .hero__content { padding: 0 1.5rem; }
+  .hero__stats { gap: 1.2rem; }
+  .stat__div { display: none; }
+  .services__grid { grid-template-columns: 1fr; }
+  .gallery__grid { grid-template-columns: 1fr 1fr; }
+  .gallery__item--tall { grid-row: span 1; height: 220px; }
+  .gallery__item--wide { grid-column: span 2; }
+  .reviews__grid { grid-template-columns: 1fr; }
+  .footer__inner { flex-direction: column; text-align: center; }
+  .footer__copy { text-align: center; }
+  .about__pillars { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero__title { font-size: 3rem; }
+  .hero__cta { flex-direction: column; }
+  .gallery__grid { grid-template-columns: 1fr; }
+  .gallery__item--tall, .gallery__item--wide { grid-column: span 1; grid-row: span 1; height: 240px; }
+  .container { padding: 0 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav__logo">L<span>✦</span>S</a>
+  <ul class="nav__links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#book" class="btn btn--nav">Book Now</a>
+  <button class="nav__burger" id="burger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#about" class="mob-link">About</a></li>
+    <li><a href="#services" class="mob-link">Services</a></li>
+    <li><a href="#gallery" class="mob-link">Gallery</a></li>
+    <li><a href="#reviews" class="mob-link">Reviews</a></li>
+    <li><a href="#contact" class="mob-link">Contact</a></li>
+    <li><a href="#book" class="mob-link btn btn--gold" style="margin-top:.5rem;font-size:1rem;padding:.9rem 2.5rem;">Book Now</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero__bg">
+    <img class="hero__img"
+      src="https://images.fresha.com/locations/location-profile-images/499561/2109692/d052f66e-df7a-45c6-883a-31b5b6570268-LuckysSignatureGentsSalon-AE-Dubai-Fresha.jpg?class=venue-gallery-large&f_width=1600"
+      alt="Lucky's Salon Interior" />
+    <div class="hero__overlay"></div>
+  </div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">Jumeirah Village Circle · Dubai, UAE</p>
+    <h1 class="hero__title">
+      Lucky's<br /><em>Signature</em><br />Gents Salon
+    </h1>
+    <p class="hero__sub">Where precision meets luxury. Expert barbers from around the world. Five languages. One unforgettable experience.</p>
+    <div class="hero__cta">
+      <a href="#book" class="btn btn--gold">Reserve Your Chair</a>
+      <a href="#services" class="btn btn--ghost">View Services</a>
+    </div>
+    <div class="hero__stats">
+      <div class="stat">
+        <span class="stat__num">5.0</span>
+        <span class="stat__label">★★★★★ Rating</span>
+      </div>
+      <div class="stat__div"></div>
+      <div class="stat">
+        <span class="stat__num">5+</span>
+        <span class="stat__label">Languages Spoken</span>
+      </div>
+      <div class="stat__div"></div>
+      <div class="stat">
+        <span class="stat__num">7</span>
+        <span class="stat__label">Days a Week</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker__track">
+    <span>Premium Haircuts</span><span class="ticker__dot">✦</span>
+    <span>Beard Sculpting</span><span class="ticker__dot">✦</span>
+    <span>Hot Towel Shaves</span><span class="ticker__dot">✦</span>
+    <span>Hair Colouring</span><span class="ticker__dot">✦</span>
+    <span>Hair Restoration</span><span class="ticker__dot">✦</span>
+    <span>Massage Chair</span><span class="ticker__dot">✦</span>
+    <span>Facial Treatments</span><span class="ticker__dot">✦</span>
+    <span>Premium Haircuts</span><span class="ticker__dot">✦</span>
+    <span>Beard Sculpting</span><span class="ticker__dot">✦</span>
+    <span>Hot Towel Shaves</span><span class="ticker__dot">✦</span>
+    <span>Hair Colouring</span><span class="ticker__dot">✦</span>
+    <span>Hair Restoration</span><span class="ticker__dot">✦</span>
+    <span>Massage Chair</span><span class="ticker__dot">✦</span>
+    <span>Facial Treatments</span><span class="ticker__dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+  <div class="container about__grid">
+    <div class="about__images">
+      <img class="about__img about__img--main reveal"
+        src="https://images.fresha.com/locations/location-profile-images/499561/2109694/5d359681-9d3d-4562-8568-4cb630ea7189-LuckysSignatureGentsSalon-AE-Dubai-Fresha.jpg?class=venue-gallery-large&f_width=900"
+        alt="Luxury barber chair" />
+      <img class="about__img about__img--accent reveal"
+        src="https://images.fresha.com/locations/location-profile-images/499561/2109696/61fba49d-300f-4477-8bb9-b48174b0ca30-LuckysSignatureGentsSalon-AE-Dubai-Fresha.jpg?class=venue-gallery-large&f_width=900"
+        alt="Reception" />
+      <div class="about__badge">
+        <span class="about__badge-num">5.0</span>
+        <span class="about__badge-text">Perfect Score</span>
+      </div>
+    </div>
+    <div class="about__text reveal">
+      <p class="section__label">Our Story</p>
+      <h2 class="section__title">Crafted for the<br /><em>Modern Gentleman</em></h2>
+      <p>Nestled in the heart of Jumeirah Village Circle, with a sweeping view of the iconic Five Jumeirah Hotel, Lucky's Signature Gents Salon is more than a barbershop — it's a sanctuary.</p>
+      <p>Our master barbers hail from across the globe, fluent in over five languages, bringing diverse techniques and a shared passion for precision to every cut, shave, and treatment.</p>
+      <div class="about__pillars">
+        <div class="pillar"><div class="pillar__icon">✂</div><div><strong>Expert Barbers</strong><p>Internationally trained professionals</p></div></div>
+        <div class="pillar"><div class="pillar__icon">🌍</div><div><strong>5+ Languages</strong><p>We speak your language</p></div></div>
+        <div class="pillar"><div class="pillar__icon">💆</div><div><strong>Massage Chair</strong><p>Relax while we perfect your look</p></div></div>
+        <div class="pillar"><div class="pillar__icon">💎</div><div><strong>Premium Products</strong><p>Finest grooming formulas only</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section__header reveal">
+      <p class="section__label">What We Offer</p>
+      <h2 class="section__title">Our <em>Signature</em> Services</h2>
+    </div>
+    <div class="services__grid">
+      <div class="service-card reveal">
+        <div class="sc-num">01</div>
+        <div class="sc-icon">✂</div>
+        <h3>Classic Haircut</h3>
+        <p>Precision-cut tailored to your face shape and style — scissor or clipper, every time a masterpiece.</p>
+        <div class="sc-line"></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-num">02</div>
+        <div class="sc-icon">🪒</div>
+        <h3>Beard Sculpting</h3>
+        <p>From a clean shave to a sculpted masterpiece — our hot towel technique elevates every razor stroke.</p>
+        <div class="sc-line"></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-num">03</div>
+        <div class="sc-icon">🎨</div>
+        <h3>Hair Colouring</h3>
+        <p>Vibrant or subtle, our expert colourists use premium products for a natural, lasting result.</p>
+        <div class="sc-line"></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-num">04</div>
+        <div class="sc-icon">🌱</div>
+        <h3>Hair Restoration</h3>
+        <p>Targeted treatments for hair loss, thinning, and scalp health — reclaim your confidence.</p>
+        <div class="sc-line"></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-num">05</div>
+        <div class="sc-icon">💆</div>
+        <h3>Head Massage</h3>
+        <p>A deeply relaxing scalp massage with our luxury massage chair — unwind while you're groomed.</p>
+        <div class="sc-line"></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-num">06</div>
+        <div class="sc-icon">✨</div>
+        <h3>Facial Treatments</h3>
+        <p>Curated facial products and skin care for the man who values looking his absolute best.</p>
+        <div class="sc-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery section" id="gallery">
+  <div class="section__header reveal">
+    <p class="section__label">Inside the Salon</p>
+    <h2 class="section__title">The <em>Experience</em></h2>
+  </div>
+  <div class="gallery__grid">
+    <div class="gallery__item gallery__item--tall reveal">
+      <img src="https://images.fresha.com/locations/location-profile-images/499561/2109692/d052f66e-df7a-45c6-883a-31b5b6570268-LuckysSignatureGentsSalon-AE-Dubai-Fresha.jpg?class=venue-gallery-large&f_width=900" alt="Salon interior" />
+      <div class="gallery__caption">The Floor</div>
+    </div>
+    <div class="gallery__item reveal">
+      <img src="https://images.fresha.com/locations/location-profile-images/499561/2109693/ec24d08b-99a2-40ae-bc61-162ebd8e9fb2-LuckysSignatureGentsSalon-AE-Dubai-Fresha.jpg?class=venue-gallery-large&f_width=900" alt="Barber chairs" />
+      <div class="gallery__caption">The Chairs</div>
+    </div>
+    <div class="gallery__item reveal">
+      <img src="https://images.fresha.com/locations/location-profile-images/499561/2109694/5d359681-9d3d-4562-8568-4cb630ea7189-LuckysSignatureGentsSalon-AE-Dubai-Fresha.jpg?class=venue-gallery-large&f_width=900" alt="Luxury chair" />
+      <div class="gallery__caption">Luxury Seating</div>
+    </div>
+    <div class="gallery__item reveal">
+      <img src="https://images.fresha.com/locations/location-profile-images/499561/2109695/12b7aa56-e1c5-4130-aeb6-942c544deac0-LuckysSignatureGentsSalon-AE-Dubai-Fresha.jpg?class=venue-gallery-large&f_width=900" alt="Products display" />
+      <div class="gallery__caption">Premium Products</div>
+    </div>
+    <div class="gallery__item reveal">
+      <img src="https://images.fresha.com/locations/location-profile-images/499561/2109696/61fba49d-300f-4477-8bb9-b48174b0ca30-LuckysSignatureGentsSalon-AE-Dubai-Fresha.jpg?class=venue-gallery-large&f_width=900" alt="Reception" />
+      <div class="gallery__caption">Reception</div>
+    </div>
+    <div class="gallery__item gallery__item--wide reveal">
+      <img src="https://images.fresha.com/locations/location-profile-images/499561/2109697/a48e8db4-6fe8-4a28-a71e-013e19133a31-LuckysSignatureGentsSalon-AE-Dubai-Fresha.jpg?class=venue-gallery-large&f_width=900" alt="Lounge" />
+      <div class="gallery__caption">Lounge Area</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews section" id="reviews">
+  <div class="container">
+    <div class="section__header reveal">
+      <p class="section__label">Client Stories</p>
+      <h2 class="section__title">What They <em>Say</em></h2>
+      <div class="reviews__rating">
+        <div class="stars">★★★★★</div>
+        <span>5.0 average · 6 verified reviews</span>
+      </div>
+    </div>
+    <div class="reviews__grid">
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <blockquote>"Momen is the master of his trade. He is a very talented professional barber. The place is awesome and the vibe is incredible."</blockquote>
+        <div class="rc-author">
+          <div class="rc-avatar">AB</div>
+          <div><strong>Ahmed B.</strong><span>October 2021</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <blockquote>"Two thumbs up for Mohd! Exceptional service, great atmosphere, and a perfect cut every single time I visit."</blockquote>
+        <div class="rc-author">
+          <div class="rc-avatar">PT</div>
+          <div><strong>Pao T.</strong><span>August 2023</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <blockquote>"Best barber experience in JVC. The team is professional, friendly, and the results speak for themselves. Highly recommended."</blockquote>
+        <div class="rc-author">
+          <div class="rc-avatar">YM</div>
+          <div><strong>Youssef M.</strong><span>December 2021</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section class="book section" id="book">
+  <div class="book__bg">
+    <img src="https://images.fresha.com/locations/location-profile-images/499561/2109693/ec24d08b-99a2-40ae-bc61-162ebd8e9fb2-LuckysSignatureGentsSalon-AE-Dubai-Fresha.jpg?class=venue-gallery-large&f_width=1600" alt="Salon chairs" />
+    <div class="book__overlay"></div>
+  </div>
+  <div class="container book__content reveal">
+    <p class="section__label">Reserve Your Seat</p>
+    <h2 class="section__title">Ready for Your<br /><em>Signature Look?</em></h2>
+    <p>Walk-ins welcome. Bookings preferred. Open every day, 12PM – 11PM.</p>
+    <a href="https://www.fresha.com/a/luckys-signature-gents-salon-dubai-plazzo-heights-jumeirah-village-circle-jvc-qqzsht21" target="_blank" rel="noopener" class="btn btn--gold btn--lg">Book on Fresha →</a>
+    <div class="book__hours">
+      <div class="hours-item">
+        <span>Monday – Sunday</span>
+        <span>12:00 PM – 11:00 PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+  <div class="container contact__grid">
+    <div class="contact__info reveal">
+      <p class="section__label">Find Us</p>
+      <h2 class="section__title">Visit the <em>Salon</em></h2>
+      <div class="contact__details">
+        <div class="contact__item">
+          <span class="contact__icon">📍</span>
+          <div>
+            <strong>Location</strong>
+            <p>Plazzo Heights, Jumeirah Village Circle (JVC), Dubai, UAE</p>
+          </div>
+        </div>
+        <div class="contact__item">
+          <span class="contact__icon">🕐</span>
+          <div>
+            <strong>Hours</strong>
+            <p>Monday – Sunday: 12:00 PM to 11:00 PM</p>
+          </div>
+        </div>
+        <div class="contact__item">
+          <span class="contact__icon">📱</span>
+          <div>
+            <strong>Book Online</strong>
+            <p>Via Fresha — instant confirmation, pay by app</p>
+          </div>
+        </div>
+      </div>
+      <a href="https://maps.google.com/?daddr=Plazzo%20Heights%2C%20Jumeirah%20Village%20Circle%20JVC%2C%20Dubai" target="_blank" rel="noopener" class="btn btn--outline">Get Directions →</a>
+    </div>
+    <div class="contact__map reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3613.865!2d55.20416!3d25.0620!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6d6f5eefffff%3A0x1!2sPlazzo+Heights%2C+Jumeirah+Village+Circle%2C+Dubai!5e0!3m2!1sen!2sae!4v1700000000000"
+        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="Lucky's Salon Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#" style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;">L<span style="color:var(--gold)">✦</span>S</a>
+      <p>Premium Gents Salon<br />Jumeirah Village Circle, Dubai</p>
+    </div>
+    <div class="footer__links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#book">Book Now</a>
+    </div>
+    <div class="footer__copy">
+      <p>© 2025 Lucky's Signature Gents Salon</p>
+      <p>Plazzo Heights, JVC, Dubai, UAE</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// MOBILE MENU
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+burger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  document.body.style.overflow = menuOpen ? 'hidden' : '';
+  const spans = burger.querySelectorAll('span');
+  if (menuOpen) {
+    spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+  } else {
+    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  }
+});
+document.querySelectorAll('.mob-link').forEach(link => {
+  link.addEventListener('click', () => {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+    burger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  });
+});
+
+// SCROLL REVEAL
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 80 + 'ms';
+  revealObs.observe(el);
+});
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+    }
+  });
+});
+
+// GALLERY LIGHTBOX
+document.querySelectorAll('.gallery__item').forEach(item => {
+  item.addEventListener('click', () => {
+    const img = item.querySelector('img');
+    const caption = item.querySelector('.gallery__caption');
+    if (!img) return;
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;cursor:zoom-out;';
+    const li = document.createElement('img');
+    li.src = img.src;
+    li.style.cssText = 'max-width:90vw;max-height:82vh;object-fit:contain;';
+    const lc = document.createElement('p');
+    lc.textContent = caption ? caption.textContent : '';
+    lc.style.cssText = "font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:.15em;text-transform:uppercase;color:#c9a84c;";
+    ov.append(li, lc);
+    document.body.appendChild(ov);
+    document.body.style.overflow = 'hidden';
+    const close = () => { ov.remove(); document.body.style.overflow = ''; };
+    ov.addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }, { once: true });
+  });
+});
+</script>
+</body>
+</html>
